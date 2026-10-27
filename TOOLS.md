@@ -17,6 +17,9 @@ reports nothing, and nothing reads exactly like a clean result.
 
 ---
 
+*The "third-party tools driven" figure on the index page is the sum of the Tools column
+below, and is stated nowhere else.*
+
 <div align="center">
 
 | Area | | Tools |
