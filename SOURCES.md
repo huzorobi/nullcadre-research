@@ -298,6 +298,10 @@ survive. They are listed because the cost of each was real work aimed in the wro
 Primary specifications were read where a test's correctness depends on what a protocol actually
 permits, not on what a scanner assumes.
 
+*The figure quoted above is 17, and this table has 13 rows: several rows carry more than one
+specification, separated by `·`. Count the separated entries, not the rows. Stated because
+counting the rows gives 13 and would look like a correction.*
+
 | Specification | Why it was needed |
 |---|---|
 | RFC 9293 (TCP) · RFC 7540 (HTTP/2) | Transport behaviour underlying connection-level testing |
