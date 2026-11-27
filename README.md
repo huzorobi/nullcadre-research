@@ -6,10 +6,10 @@
 
 **What informed the build of an AI-assisted platform for authorised penetration testing.**
 
-[![Version](https://img.shields.io/badge/platform-v2.746.686-0f172a?style=for-the-badge)](#-the-work)
-[![Modules](https://img.shields.io/badge/tool_modules-565-0ea5e9?style=for-the-badge&logo=target&logoColor=white)](TOOLS.md)
-[![Gate](https://img.shields.io/badge/reach_a_live_target-311-7c3aed?style=for-the-badge)](METHOD.md)
-[![Tests](https://img.shields.io/badge/tests_passing-12%2C536-22c55e?style=for-the-badge)](#)
+[![Version](https://img.shields.io/badge/platform-v2.746.830-0f172a?style=for-the-badge)](#-the-work)
+[![Modules](https://img.shields.io/badge/tool_modules-601-0ea5e9?style=for-the-badge&logo=target&logoColor=white)](TOOLS.md)
+[![Gate](https://img.shields.io/badge/reach_a_live_target-320-7c3aed?style=for-the-badge)](METHOD.md)
+[![Tests](https://img.shields.io/badge/tests_passing-16%2C423-22c55e?style=for-the-badge)](#)
 [![False positives](https://img.shields.io/badge/false_positive_rate-0_to_5%25-16a34a?style=for-the-badge)](METHOD.md)
 [![Sources](https://img.shields.io/badge/sources-247_texts_·_637_domains-f59e0b?style=for-the-badge&logo=readthedocs&logoColor=white)](SOURCES.md)
 
@@ -114,7 +114,7 @@ and they are counted here because a capability nobody can invoke is not one.
 
 > [!IMPORTANT]
 > **Measured false-positive rate: 0 to 5 per cent**, with one authenticated engagement producing 63
-> findings and zero false positives. **222 detectors** are pinned in the test suite as provably
+> findings and zero false positives. **230 detectors** are pinned in the test suite as provably
 > silent on a benign input. Reaching that took longer than reaching coverage.
 
 Test code is 73% of the volume of the code it protects. That ratio is deliberate: in this domain a
@@ -202,7 +202,7 @@ be checked against the page itself.</sub>
 |:--:|---|---|
 | 📖 | **[SOURCES.md](SOURCES.md)** | 247 books, papers and guides · 637 external domains · 17 specifications read in the original |
 | 🧭 | **[METHOD.md](METHOD.md)** | How the work was done: the rules, and the failure each one prevents |
-| 🧰 | **[TOOLS.md](TOOLS.md)** | The 444 offensive capabilities, and the open-source tools they drive |
+| 🧰 | **[TOOLS.md](TOOLS.md)** | The 458 offensive capabilities, and the open-source tools they drive |
 | 🎯 | **[COVERAGE.md](COVERAGE.md)** | What the platform tests for, by weakness class |
 
 </div>
@@ -224,7 +224,7 @@ this repository, and it is not intended to be.
 establishes coverage. The way the platform tests them is not described, and neither are payload
 logic, bypass families or verdict rules.
 
-**💾 The platform's own code.** Its 565 tool modules are counted, never named or described: no source,
+**💾 The platform's own code.** Its 601 tool modules are counted, never named or described: no source,
 no logic, no thresholds, no sequencing, no decision rules.
 
 **🔗 Orchestration.** The 79 third-party tools are listed because they are public software anyone
