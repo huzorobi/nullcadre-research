@@ -6,10 +6,10 @@
 
 **What informed the build of an AI-assisted platform for authorised penetration testing.**
 
-[![Version](https://img.shields.io/badge/platform-v2.746.830-0f172a?style=for-the-badge)](#-the-work)
+[![Version](https://img.shields.io/badge/platform-v2.746.833-0f172a?style=for-the-badge)](#-the-work)
 [![Modules](https://img.shields.io/badge/tool_modules-601-0ea5e9?style=for-the-badge&logo=target&logoColor=white)](TOOLS.md)
 [![Gate](https://img.shields.io/badge/reach_a_live_target-320-7c3aed?style=for-the-badge)](METHOD.md)
-[![Tests](https://img.shields.io/badge/tests_passing-16%2C423-22c55e?style=for-the-badge)](#)
+[![Tests](https://img.shields.io/badge/tests_passing-16%2C435-22c55e?style=for-the-badge)](#)
 [![False positives](https://img.shields.io/badge/false_positive_rate-0_to_5%25-16a34a?style=for-the-badge)](METHOD.md)
 [![Sources](https://img.shields.io/badge/sources-247_texts_·_637_domains-f59e0b?style=for-the-badge&logo=readthedocs&logoColor=white)](SOURCES.md)
 
