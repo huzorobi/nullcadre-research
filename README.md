@@ -6,10 +6,10 @@
 
 **What informed the build of an AI-assisted platform for authorised penetration testing.**
 
-[![Version](https://img.shields.io/badge/platform-v2.746.837-0f172a?style=for-the-badge)](#-the-work)
-[![Modules](https://img.shields.io/badge/tool_modules-601-0ea5e9?style=for-the-badge&logo=target&logoColor=white)](TOOLS.md)
-[![Gate](https://img.shields.io/badge/reach_a_live_target-320-7c3aed?style=for-the-badge)](METHOD.md)
-[![Tests](https://img.shields.io/badge/tests_passing-16%2C433-22c55e?style=for-the-badge)](#)
+[![Version](https://img.shields.io/badge/platform-v2.746.1108-0f172a?style=for-the-badge)](#-the-work)
+[![Modules](https://img.shields.io/badge/tool_modules-632-0ea5e9?style=for-the-badge&logo=target&logoColor=white)](TOOLS.md)
+[![Gate](https://img.shields.io/badge/reach_a_live_target-338-7c3aed?style=for-the-badge)](METHOD.md)
+[![Tests](https://img.shields.io/badge/tests_passing-18%2C857-22c55e?style=for-the-badge)](#)
 [![False positives](https://img.shields.io/badge/false_positive_rate-0_to_5%25-16a34a?style=for-the-badge)](METHOD.md)
 [![Sources](https://img.shields.io/badge/sources-247_texts_·_637_domains-f59e0b?style=for-the-badge&logo=readthedocs&logoColor=white)](SOURCES.md)
 
@@ -59,18 +59,18 @@ hosted model anywhere in the loop.
 
 ## 📊 The work
 
-Built between **11 June and 27 October 2026**: 138 days, 2,127 commits, roughly 365,000 lines of code.
+Built between **11 June and 15 December 2026**: 187 days, 2,868 commits, roughly 533,000 lines of code.
 
 <div align="center">
 
 | | | | |
 |---|--:|---|--:|
-| 🧩 **Offensive capabilities** | **444** | 🧰 Utilities, oracles and helpers | 116 |
-| ↳ reach a live target | 311 | ↳ analyse collected material only | 133 |
-| 🧠 Reasoning-engine actions | 157 | ⚙️ Third-party tools driven | 79 |
-| 📦 Tool modules in total | 565 | 🔌 Reachable from a real entry point | 563 |
-| 📐 Core code | 210,641 lines | 🧪 Test code | 154,401 lines |
-| 📁 Test files | 1,177 | ✅ Tests passing | **12,536** |
+| 🧩 **Offensive capabilities** | **478** | 🧰 Utilities, oracles and helpers | 149 |
+| ↳ reach a live target | 338 | ↳ analyse collected material only | 140 |
+| 🧠 Reasoning-engine actions | 166 | ⚙️ Third-party tools driven | 79 |
+| 📦 Tool modules in total | 632 | 🔌 Reachable from a real entry point | 632 |
+| 📐 Core code | 285,231 lines | 🧪 Test code | 247,322 lines |
+| 📁 Test files | 1,689 | ✅ Tests passing | **18,857** |
 
 </div>
 
@@ -96,28 +96,29 @@ capability. That correction moved the count from 417 to **444**, and the offline
 
 A fourth figure moved by one, for a reason worth stating because it is the same mistake in
 miniature: the gate census matched the gate's name anywhere in a file, so a module that *imports*
-the gate and never calls it was counted as gated. **An import is not a call.** The gated figure is
+the gate and never calls it was counted as gated. **An import is not a call.** The gated figure was
 311, not the 312 this page carried. The direction matters - that error inflates the authorised
 surface, and it would hide a module that genuinely reaches a target with its gate missing, which
 is the one thing this architecture must never get wrong.
 
 So the figures are given as measurements rather than as a headline, and the two halves now sum to
-the whole: **311 + 133 = 444**. The earlier split did not add up, and nobody noticed for weeks.
+the whole: **338 + 140 = 478**. The earlier split did not add up, and nobody noticed for weeks.
 The remainder are utilities, oracles and shared helpers, and some of those are part of a
 capability without being one on their own - which is precisely why the single number does not
 exist. Anyone is free to disagree with where the line falls; they cannot be misled about where it
 was drawn.
 
-The same audit reports what the capability figure is worth: 563 of the 565 modules are reachable
-from a real entry point, none fails to import, and none is without a test. Two are not reachable,
-and they are counted here because a capability nobody can invoke is not one.
+The same audit reports what the capability figure is worth: all 632 modules are reachable from a
+real entry point and none fails to import. Five are named by no test file, and they are counted here
+because a capability nothing tests is a claim, not a measurement. Reachability is found by following
+imports, so it over-approximates: a reachable module is not proof that a run calls it.
 
 > [!IMPORTANT]
 > **Measured false-positive rate: 0 to 5 per cent**, with one authenticated engagement producing 63
-> findings and zero false positives. **230 detectors** are pinned in the test suite as provably
+> findings and zero false positives. **248 detectors** are pinned in the test suite as provably
 > silent on a benign input. Reaching that took longer than reaching coverage.
 
-Test code is 73% of the volume of the code it protects. That ratio is deliberate: in this domain a
+Test code is 87% of the volume of the code it protects. That ratio is deliberate: in this domain a
 test that proves a detector behaves is part of the deliverable, not overhead.
 
 ### How it grew
@@ -128,10 +129,10 @@ Counted from the commit tree at each month end, not estimated.
 %%{init: {"theme": "base", "themeVariables": {"xyChart": {"plotColorPalette": "#0ea5e9, #7c3aed"}}}}%%
 xychart-beta
     title "Tool modules (bar) and test files (line), by month end"
-    x-axis ["30 Jun", "31 Jul", "31 Aug", "30 Sep", "19 Oct", "27 Oct"]
-    y-axis "Count" 0 --> 1200
-    bar [47, 377, 409, 492, 553, 565]
-    line [142, 515, 671, 905, 1109, 1177]
+    x-axis ["30 Jun", "31 Jul", "31 Aug", "30 Sep", "19 Oct", "27 Oct", "30 Nov", "15 Dec"]
+    y-axis "Count" 0 --> 1800
+    bar [47, 377, 409, 492, 553, 565, 601, 632]
+    line [142, 515, 671, 905, 1109, 1177, 1501, 1689]
 ```
 
 <div align="center">
@@ -143,16 +144,19 @@ xychart-beta
 | 31 August 2026 | 409 | 671 | 1,029 | 1.6 |
 | 30 September 2026 | 492 | 905 | 1,580 | 1.8 |
 | 19 October 2026 | 553 | 1,109 | 2,023 | 2.0 |
-| **27 October 2026** | **565** | **1,177** | **2,127** | **2.1** |
+| 27 October 2026 | 565 | 1,177 | 2,127 | 2.1 |
+| 30 November 2026 | 601 | 1,501 | 2,548 | 2.5 |
+| **15 December 2026** | **632** | **1,689** | **2,868** | **2.7** |
 
 </div>
 
 The July step is the month the detector battery was built. What the later months add is not breadth but
 proof: between September and October the module count rose by 15 per cent while the test files rose by
-30 per cent, which is the shape intended. The last column is the one worth watching, because a platform
+30 per cent, which is the shape intended, and from late October to mid-December it held: modules rose
+by 12 per cent and test files by 43 per cent. The last column is the one worth watching, because a platform
 that adds detectors faster than it can show them behaving is accumulating a liability, not coverage.
 
-The final week is the clearest example of that shape: 12 modules added against 67 test files. Almost
+The final week of October is the clearest example of that shape: 12 modules added against 67 test files. Almost
 none of that week's work was new coverage. It was finding that existing coverage had been reporting
 results it had not earned, and the tests are the record of each one being disproved.
 
@@ -185,10 +189,11 @@ because the question this platform exists to answer is not which weaknesses exis
 machine can be trusted to judge. The smallest collections are the most recent: they are where the work
 is now.
 
-<sub>Every figure above was counted from the source tree at <b>v2.746.684</b> on 27 October 2026, by a
+<sub>Every figure above was counted from the source tree at <b>v2.746.1108</b> on 15 December 2026, by a
 script that measures them rather than by hand, so the three repositories describing this platform cannot
 drift apart again. Two figures are produced by executing the code rather than reading it, because the two
-disagree: the action catalogue holds 157 entries and a regular expression over the same file counts 165.
+disagree: at v2.746.684 the action catalogue held 157 entries and a regular expression over the same file
+counted 165.
 Three figures published earlier were withdrawn for having no reproducible method: 178 battery phases, 37
 engagement profiles where the registry holds 6, and a tool catalogue of 70, replaced here by the count of
 third-party tools actually listed. The source counts are derived from the tables in SOURCES.md, so they can
@@ -202,7 +207,7 @@ be checked against the page itself.</sub>
 |:--:|---|---|
 | 📖 | **[SOURCES.md](SOURCES.md)** | 247 books, papers and guides · 637 external domains · 17 specifications read in the original |
 | 🧭 | **[METHOD.md](METHOD.md)** | How the work was done: the rules, and the failure each one prevents |
-| 🧰 | **[TOOLS.md](TOOLS.md)** | The 458 offensive capabilities, and the open-source tools they drive |
+| 🧰 | **[TOOLS.md](TOOLS.md)** | The 478 offensive capabilities, and the open-source tools they drive |
 | 🎯 | **[COVERAGE.md](COVERAGE.md)** | What the platform tests for, by weakness class |
 
 </div>
@@ -224,7 +229,7 @@ this repository, and it is not intended to be.
 establishes coverage. The way the platform tests them is not described, and neither are payload
 logic, bypass families or verdict rules.
 
-**💾 The platform's own code.** Its 601 tool modules are counted, never named or described: no source,
+**💾 The platform's own code.** Its 632 tool modules are counted, never named or described: no source,
 no logic, no thresholds, no sequencing, no decision rules.
 
 **🔗 Orchestration.** The 79 third-party tools are listed because they are public software anyone

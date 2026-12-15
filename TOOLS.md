@@ -1,8 +1,8 @@
 # Toolchain
 
-**NullCadre is 458 offensive capabilities of its own code**, driven by a catalogue of 157
-read-only action specifications. 311 of them reach a live target and sit behind the
-authorisation gate; the other 133 decide what they decide from material already collected, and
+**NullCadre is 478 offensive capabilities of its own code**, driven by a catalogue of 166
+action specifications. 338 of them reach a live target and sit behind the
+authorisation gate; the other 140 decide what they decide from material already collected, and
 contact nothing. That is the platform.
 
 Beneath those sit the **79 third-party binaries** listed on this page. They were read, evaluated and wrapped behind
@@ -41,8 +41,8 @@ below, and is stated nowhere else.*
 
 </div>
 
-The platform's own modules outnumber these by seven to one, and **320 of its 601 sit behind the
-authorisation gate** because they can reach a live target. A further 133 are offline analysis:
+The platform's own modules outnumber these by eight to one, and **338 of its 632 sit behind the
+authorisation gate** because they can reach a live target. A further 140 are offline analysis:
 they read collected source and artefacts and contact nothing, which is why a gate-based count
 alone understates the arsenal. The remainder parse, correlate, score and report.
 
