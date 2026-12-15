@@ -9,7 +9,7 @@
 [![Version](https://img.shields.io/badge/platform-v2.746.1108-0f172a?style=for-the-badge)](#-the-work)
 [![Modules](https://img.shields.io/badge/tool_modules-632-0ea5e9?style=for-the-badge&logo=target&logoColor=white)](TOOLS.md)
 [![Gate](https://img.shields.io/badge/reach_a_live_target-338-7c3aed?style=for-the-badge)](METHOD.md)
-[![Tests](https://img.shields.io/badge/tests_passing-18%2C857-22c55e?style=for-the-badge)](#)
+[![Tests](https://img.shields.io/badge/tests_passing-18%2C857-22c55e?style=for-the-badge)](#-the-work)
 [![Sources](https://img.shields.io/badge/sources-294_texts_·_951_domains-f59e0b?style=for-the-badge&logo=readthedocs&logoColor=white)](SOURCES.md)
 [![Published CVE](https://img.shields.io/badge/published_CVE-CVE--2026--119615_·_8.8_High-dc2626?style=for-the-badge)](https://www.cve.org/CVERecord?id=CVE-2026-119615)
 
@@ -129,13 +129,13 @@ gates, and it hands a human a candidate to review rather than emitting a finding
 whole class of detectors was therefore filed as helper code, including the source-analysis arsenal
 that earned this project's published CVE. The census now also asks whether a module is
 something an operator can actually run, which is the project's own working definition of a live
-capability. That correction moved the count from 417 to **444**, and the offline half from 105 to
-**133**.
+capability. That correction moved the count, at v2.746.686 on 27 October 2026, from 417 to **444**, and
+the offline half from 105 to **133**.
 
 A fourth figure moved by one, for a reason worth stating because it is the same mistake in
 miniature: the gate census matched the gate's name anywhere in a file, so a module that *imports*
-the gate and never calls it was counted as gated. **An import is not a call.** The gated figure was
-311, not the 312 this page carried. The direction matters - that error inflates the authorised
+the gate and never calls it was counted as gated. **An import is not a call.** The gated figure, at
+the same build, was 311, not the 312 this page carried. The direction matters - that error inflates the authorised
 surface, and it would hide a module that genuinely reaches a target with its gate missing, which
 is the one thing this architecture must never get wrong.
 
@@ -162,12 +162,12 @@ test that proves a detector behaves is part of the deliverable, not overhead.
 
 ### How it grew
 
-Counted from the commit tree at each month end, not estimated.
+Counted from the commit tree at each count date, not estimated.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"xyChart": {"plotColorPalette": "#0ea5e9, #7c3aed"}}}}%%
 xychart-beta
-    title "Tool modules (bar) and test files (line), by month end"
+    title "Tool modules (bar) and test files (line), at each count date"
     x-axis ["30 Jun", "31 Jul", "31 Aug", "30 Sep", "19 Oct", "27 Oct", "30 Nov", "15 Dec"]
     y-axis "Count" 0 --> 1800
     bar [47, 377, 409, 492, 553, 565, 601, 632]
@@ -176,7 +176,7 @@ xychart-beta
 
 <div align="center">
 
-| Month end | Tool modules | Test files | Commits | Tests per module |
+| Count date | Tool modules | Test files | Commits | Tests per module |
 |---|--:|--:|--:|--:|
 | 30 June 2026 | 47 | 142 | 199 | 3.0 |
 | 31 July 2026 | 377 | 515 | 826 | 1.4 |
@@ -234,7 +234,7 @@ which of them a machine can be trusted to judge. The newest collections are wher
 <sub>Every figure above was counted from the source tree at <b>v2.746.1108</b> on 15 December 2026, by a
 script that measures them rather than by hand, so the three repositories describing this platform cannot
 drift apart again. Two figures are produced by executing the code rather than reading it, because the two
-disagree: at v2.746.684 the action catalogue held 157 entries and a regular expression over the same file
+disagree: at v2.746.620 the action catalogue held 157 entries and a regular expression over the same file
 counted 165.
 Three figures published earlier were withdrawn for having no reproducible method: 178 battery phases, 37
 engagement profiles where the registry holds 6, and a tool catalogue of 70, replaced here by the count of

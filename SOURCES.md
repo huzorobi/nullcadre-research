@@ -380,6 +380,12 @@ counting the rows gives 13 and would look like a correction.*
 | NIST SP 800-52 | TLS configuration guidance |
 | OWASP APTS (Autonomous Penetration Testing Standard) | What an autonomous tester must evidence, and the limits it must respect. Read in the original because the platform self-assesses against it rather than claiming conformance |
 
+*Two of these have since been replaced: RFC 2109 by RFC 6265, and RFC 7540 by RFC 9113. The older
+documents are the ones that were read, deliberately. Some servers still honour RFC 2109's cookie
+quoting, which is where the parsing differences studied here come from, and the cleartext HTTP/2
+upgrade (h2c) is defined in RFC 7540 and deprecated by RFC 9113, so a test of either behaviour has to
+read the specification it exists under.*
+
 Vendor documentation for web servers, application frameworks, edge proxies and browsers was read on the
 same principle: where a test's correctness depends on exactly how a component behaves, that behaviour
 is read from the specification, never assumed. A test built on an assumption produces a confident
