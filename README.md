@@ -87,8 +87,8 @@ bug-bounty programmes cover, built in vulnerable and fixed pairs. Its training r
 ground truth established before the hunt, by reading each object as its owner, as another account
 and anonymously, so the grade never rests on the model's own opinion.
 
-The platform is then used on authorised programmes across several platforms, among them **HackerOne**
-and **Bugcrowd**, with WordPress plugin findings filed through the **Wordfence** bug bounty programme
+The platform is then used on authorised programmes across several platforms, among them **HackerOne**,
+**Bugcrowd** and **Intigriti**, with WordPress plugin findings filed through the **Wordfence** bug bounty programme
 and **WPScan**'s vulnerability database. Programmes, targets and findings are not
 named here unless the programme itself has published them, which is why one CVE appears above and
 nothing else does.

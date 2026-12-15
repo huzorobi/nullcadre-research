@@ -9,9 +9,11 @@ Beneath those sit the **95 third-party tools** listed on this page. They were re
 a single interface so that each exposes version, health, capabilities, structured output, errors,
 timeouts, cancellation and evidence uniformly. They are the commodity layer: anyone can install them.
 
-**Every one is free to install and publishes its source. No commercial scanner is integrated, and none
-is required to run the platform.** Most are open source under a standard licence; WPScan is published under its own
-public-source licence, which permits its use in a penetration tester's toolkit.
+**Every one is free to install and publishes its source, and no commercial scanner is required to run
+the platform.** Most are open source under a standard licence; WPScan is published under its own
+public-source licence, which permits its use in a penetration tester's toolkit. One commercial scanner
+can be connected: an optional, detection-only connector to Burp Suite, for an operator who holds its
+licence. It is not in the list below, because the platform does not run it.
 
 Studying their output formats and failure modes was itself a research task: a tool that fails silently
 reports nothing, and nothing reads exactly like a clean result.
