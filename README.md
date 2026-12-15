@@ -10,8 +10,8 @@
 [![Modules](https://img.shields.io/badge/tool_modules-632-0ea5e9?style=for-the-badge&logo=target&logoColor=white)](TOOLS.md)
 [![Gate](https://img.shields.io/badge/reach_a_live_target-338-7c3aed?style=for-the-badge)](METHOD.md)
 [![Tests](https://img.shields.io/badge/tests_passing-18%2C857-22c55e?style=for-the-badge)](#)
-[![False positives](https://img.shields.io/badge/false_positive_rate-0_to_5%25-16a34a?style=for-the-badge)](METHOD.md)
-[![Sources](https://img.shields.io/badge/sources-247_texts_·_637_domains-f59e0b?style=for-the-badge&logo=readthedocs&logoColor=white)](SOURCES.md)
+[![Sources](https://img.shields.io/badge/sources-294_texts_·_951_domains-f59e0b?style=for-the-badge&logo=readthedocs&logoColor=white)](SOURCES.md)
+[![Published CVE](https://img.shields.io/badge/published_CVE-CVE--2026--119615_·_8.8_High-dc2626?style=for-the-badge)](https://www.cve.org/CVERecord?id=CVE-2026-119615)
 
 [![Local AI](https://img.shields.io/badge/AI-local_model_only-be123c?style=flat-square)](#-local-ai-only)
 [![Human in the loop](https://img.shields.io/badge/operation-human_in_the_loop-0f766e?style=flat-square)](#-human-in-the-loop-not-autonomous)
@@ -57,6 +57,44 @@ hosted model anywhere in the loop.
 
 ---
 
+## 🏆 In the field
+
+### A published vulnerability
+
+<div align="center">
+
+| | |
+|---|---|
+| **CVE** | [CVE-2026-119615](https://www.cve.org/CVERecord?id=CVE-2026-119615) |
+| **Software** | Reset Database plugin for WordPress, every version up to and including 1.1.3 |
+| **Weakness** | Privilege escalation by any signed-in user, subscriber and above (CWE-269) |
+| **Severity** | CVSS 3.1 base score 8.8, High |
+| **Published** | 10 November 2026 by Wordfence, credited to Robert Huzo (HuzoSecurity) |
+| **Advisory** | [Wordfence Threat Intelligence](https://www.wordfence.com/threat-intel/vulnerabilities/id/77a5f551-523c-4c7c-9834-9443ecfd3456) |
+
+</div>
+
+NullCadre's offline source analysis flagged the candidate. It was then proven by hand in a lab, with
+controls and a recorded video, before it was filed, because a reading of source code is a lead and
+not a proof. As the advisory records it, the plugin's reset routine ran for any signed-in user with
+no capability check and no working nonce, so a subscriber could reinstall the site with themselves as
+its only administrator.
+
+### Trained in the lab, used on live programmes
+
+The local model is trained in the operator's own lab, on copies of open-source software of the kind
+bug-bounty programmes cover, built in vulnerable and fixed pairs. Its training rows are graded against
+ground truth established before the hunt, by reading each object as its owner, as another account
+and anonymously, so the grade never rests on the model's own opinion.
+
+The platform is then used on authorised programmes across several platforms, among them **HackerOne**
+and **Bugcrowd**, with WordPress plugin findings filed through the **Wordfence** bug bounty programme
+and **WPScan**'s vulnerability database. Programmes, targets and findings are not
+named here unless the programme itself has published them, which is why one CVE appears above and
+nothing else does.
+
+---
+
 ## 📊 The work
 
 Built between **11 June and 15 December 2026**: 187 days, 2,868 commits, roughly 533,000 lines of code.
@@ -67,7 +105,7 @@ Built between **11 June and 15 December 2026**: 187 days, 2,868 commits, roughly
 |---|--:|---|--:|
 | 🧩 **Offensive capabilities** | **478** | 🧰 Utilities, oracles and helpers | 149 |
 | ↳ reach a live target | 338 | ↳ analyse collected material only | 140 |
-| 🧠 Reasoning-engine actions | 166 | ⚙️ Third-party tools driven | 79 |
+| 🧠 Reasoning-engine actions | 166 | ⚙️ Third-party tools driven | 95 |
 | 📦 Tool modules in total | 632 | 🔌 Reachable from a real entry point | 632 |
 | 📐 Core code | 285,231 lines | 🧪 Test code | 247,322 lines |
 | 📁 Test files | 1,689 | ✅ Tests passing | **18,857** |
@@ -81,7 +119,7 @@ than quietly replaced.
 It first said 565, the whole tool tree, which counts parsers and helpers as arsenal. It was
 corrected to 312, the modules that pass scope validation - and that erases every detector which
 reads collected material rather than touching a target: Active Directory, mobile packages, cloud
-artefacts, and the source-analysis work that produced this project's published vulnerabilities.
+artefacts, and the source-analysis work that produced this project's published vulnerability.
 
 **The third error was the interesting one, because it was invisible.** The census behind the
 earlier split asked two questions of each module: does it construct a finding object, and does it
@@ -89,7 +127,7 @@ call the scope gate. Both are facts about how a module is *written*, not about w
 detector that reads collected source offline does neither - it contacts nothing, so it never
 gates, and it hands a human a candidate to review rather than emitting a finding of its own. A
 whole class of detectors was therefore filed as helper code, including the source-analysis arsenal
-that earned this project's vulnerability credits. The census now also asks whether a module is
+that earned this project's published CVE. The census now also asks whether a module is
 something an operator can actually run, which is the project's own working definition of a live
 capability. That correction moved the count from 417 to **444**, and the offline half from 105 to
 **133**.
@@ -114,9 +152,10 @@ because a capability nothing tests is a claim, not a measurement. Reachability i
 imports, so it over-approximates: a reachable module is not proof that a run calls it.
 
 > [!IMPORTANT]
-> **Measured false-positive rate: 0 to 5 per cent**, with one authenticated engagement producing 63
-> findings and zero false positives. **248 detectors** are pinned in the test suite as provably
-> silent on a benign input. Reaching that took longer than reaching coverage.
+> **248 detectors** are pinned in the test suite as provably silent on a benign input. A detector
+> without that proof is recorded as exempt, because its silence has not been shown. Precision took
+> longer to build than coverage, and no false-positive rate is published until a full run has been
+> re-measured by hand.
 
 Test code is 87% of the volume of the code it protects. That ratio is deliberate: in this domain a
 test that proves a detector behaves is part of the deliverable, not overhead.
@@ -166,28 +205,31 @@ results it had not earned, and the tests are the record of each one being dispro
 
 | Collection | | Items | Share |
 |---|---|--:|--:|
-| AI and cybersecurity | `████████████████████████████` | **97** | 39% |
-| Practitioner guides | `██████████████` | **47** | 19% |
-| Academic survey bundle | `██████████` | **35** | 14% |
-| Bug-bounty practice | `██████` | **22** | 9% |
-| API authorisation | `█████` | **16** | 6% |
-| LLM security | `███` | **9** | 4% |
-| Assessment practice | `█` | **4** | 2% |
-| LLM-assisted triage | `█` | **4** | 2% |
+| AI and cybersecurity | `████████████████████████████` | **97** | 33% |
+| Practitioner guides | `██████████████` | **47** | 16% |
+| Academic survey bundle | `██████████` | **35** | 12% |
+| LLM penetration-testing agents and benchmarks | `████████` | **29** | 10% |
+| Bug-bounty practice | `██████` | **22** | 7% |
+| API authorisation | `█████` | **17** | 6% |
+| Training models for security work | `████` | **15** | 5% |
+| LLM security | `███` | **10** | 3% |
+| Assessment practice | `█` | **4** | 1% |
+| LLM-assisted triage | `█` | **4** | 1% |
 | Automation | `█` | **3** | 1% |
 | Platform ecosystem research | `█` | **3** | 1% |
 | Certification | `█` | **2** | 1% |
 | Hardening | `█` | **2** | 1% |
 | Authorisation taxonomy and reach | `█` | **2** | 1% |
+| Firewall parsing differentials | `█` | **1** | 0% |
 | Supply-chain advisory corpus | `█` | **1** | 0% |
-| **Total** | | **247** | |
+| **Total** | | **294** | |
 
 </div>
 
-The weighting is deliberate. Two thirds of the reading sits in AI-and-security and practitioner method,
-because the question this platform exists to answer is not which weaknesses exist but which of them a
-machine can be trusted to judge. The smallest collections are the most recent: they are where the work
-is now.
+The weighting is deliberate. Two thirds of the reading is about AI and security, and that share has grown
+since October: the two largest new collections are about how language-model agents attack and how a
+security model is trained. The question this platform exists to answer is not which weaknesses exist but
+which of them a machine can be trusted to judge. The newest collections are where the work is now.
 
 <sub>Every figure above was counted from the source tree at <b>v2.746.1108</b> on 15 December 2026, by a
 script that measures them rather than by hand, so the three repositories describing this platform cannot
@@ -196,8 +238,10 @@ disagree: at v2.746.684 the action catalogue held 157 entries and a regular expr
 counted 165.
 Three figures published earlier were withdrawn for having no reproducible method: 178 battery phases, 37
 engagement profiles where the registry holds 6, and a tool catalogue of 70, replaced here by the count of
-third-party tools actually listed. The source counts are derived from the tables in SOURCES.md, so they can
-be checked against the page itself.</sub>
+third-party tools actually listed. A false-positive rate of 0 to 5 per cent was withdrawn on 15 December
+2026, until a full run has been re-measured by hand. The text counts are derived from the tables in
+SOURCES.md, so they can be checked against the page itself; the domain count is measured across the
+research documents, by the method stated on that page.</sub>
 
 ## 📚 The library
 
@@ -205,9 +249,9 @@ be checked against the page itself.</sub>
 
 | | Document | Contents |
 |:--:|---|---|
-| 📖 | **[SOURCES.md](SOURCES.md)** | 247 books, papers and guides · 637 external domains · 17 specifications read in the original |
+| 📖 | **[SOURCES.md](SOURCES.md)** | 294 books, papers and guides · 951 external domains · 17 specifications read in the original |
 | 🧭 | **[METHOD.md](METHOD.md)** | How the work was done: the rules, and the failure each one prevents |
-| 🧰 | **[TOOLS.md](TOOLS.md)** | The 478 offensive capabilities, and the open-source tools they drive |
+| 🧰 | **[TOOLS.md](TOOLS.md)** | The 478 offensive capabilities, and the 95 third-party tools they drive |
 | 🎯 | **[COVERAGE.md](COVERAGE.md)** | What the platform tests for, by weakness class |
 
 </div>
@@ -232,7 +276,7 @@ logic, bypass families or verdict rules.
 **💾 The platform's own code.** Its 632 tool modules are counted, never named or described: no source,
 no logic, no thresholds, no sequencing, no decision rules.
 
-**🔗 Orchestration.** The 79 third-party tools are listed because they are public software anyone
+**🔗 Orchestration.** The 95 third-party tools are listed because they are public software anyone
 can install. Which drives which, in what order, under what conditions, and how their output becomes
 a verdict is where the value sits, and is not described.
 

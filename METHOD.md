@@ -66,9 +66,10 @@ they had finished.
 
 This is where most of the engineering time went, and it is the result the platform is actually judged on.
 
-**The measured false-positive rate is 0 to 5 per cent.** On one authenticated engagement the run produced
-63 findings with zero false positives. That number is not a tuning setting; it is the output of a standing
-invariant and a great many hours of chasing individual wrong answers to their root cause instead of
+**No false-positive rate is published at present.** One was, until 15 December 2026, and it was
+withdrawn until a full run has been re-measured by hand, because a rate is only worth stating when the
+runs behind it are current. What is published is the method that produces precision: a standing
+invariant, and a great many hours of chasing individual wrong answers to their root cause instead of
 suppressing them.
 
 The invariant: **no detector ships until it is proven silent on a benign input.** 248 detectors are
@@ -87,7 +88,7 @@ Two refinements were learned the hard way and now apply to every check:
   exists to catch *and* against a case that must not trigger it, because a guard that cries wolf teaches
   the reader to ignore it. That is the same damage as a false all-clear, pointing the other way.
 
-Reaching single-digit false positives took far longer than reaching coverage. Coverage is additive: a new
+Precision took far longer to build than coverage. Coverage is additive: a new
 check adds a class. Precision is not: every wrong answer has to be traced to the assumption that produced
 it, and the fix verified against the engagements that exposed it. That work is invisible in a feature
 list and is the reason the platform's output can be handed to a client.
